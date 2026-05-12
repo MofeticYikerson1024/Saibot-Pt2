@@ -10,13 +10,14 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 
-import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ShooterConstants;
 
 public class ShooterSubsystem extends SubsystemBase {
   /** Creates a new ShooterSubsystem. */
-  
+
+  private static ShooterSubsystem instance = null;
+
   private SparkMax upperIntakeMotor;
 
   private TalonFX topFlywheelMotor;
@@ -47,6 +48,13 @@ public class ShooterSubsystem extends SubsystemBase {
 
     ccRequest = new VelocityVoltage(0).withSlot(0);
 
+  }
+
+  public static ShooterSubsystem getInstance() {
+    if (instance == null) {
+      instance = new ShooterSubsystem();
+    }
+    return instance;
   }
 
   public void runUpperIntake(double speed) {
