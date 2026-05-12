@@ -11,7 +11,11 @@ import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.OperatorConstants;
+import frc.robot.commands.AngleTurretVertically;
 import frc.robot.commands.Autos;
+import frc.robot.commands.FeedShooter;
+import frc.robot.commands.RotateTurret;
+import frc.robot.commands.Shoot;
 
 
 /**
@@ -34,6 +38,15 @@ public class RobotContainer {
 
 
   private void configureBindings() {
+    OperatorConstants.pancakeUp.whileTrue(new AngleTurretVertically(true));
+    OperatorConstants.pancakeDown.whileTrue(new AngleTurretVertically(false));
+
+    OperatorConstants.pancakeRight.whileTrue(new RotateTurret(true));
+    OperatorConstants.pancakeLeft.whileTrue(new RotateTurret(false));
+
+    OperatorConstants.button1.whileTrue(new Shoot(1000));
+
+    OperatorConstants.button2.whileTrue(new FeedShooter());
 
   }
 
